@@ -1,0 +1,182 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Stock Your Apothecary | Daniela Andrade, 2026</title>
+
+<script>
+function allowDrop(ev) {
+  ev.preventDefault();
+}
+
+function drag(ev) {
+  ev.dataTransfer.setData("text", ev.target.id);
+}
+
+function drop(ev) {
+  ev.preventDefault();
+  var data = ev.dataTransfer.getData("text");
+  ev.currentTarget.appendChild(document.getElementById(data));
+}
+</script>
+
+<style type="text/css">
+
+body {
+    margin: 0;
+    background-color: #231317;
+    font-family: Georgia, serif;
+}
+
+
+wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    display: block;
+}
+
+
+h1 {
+    color: #D6B78A;
+    text-align: center;
+    padding: 15px;
+}
+
+
+#shelf-area {
+    width: 100%;
+    height: 650px;
+    background-image: url("shelf.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+
+.shelf-row {
+    position: absolute;
+    left: 17%;
+    width: 67%;
+    height: 18%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+/* shelf */
+#drop1 {
+    top: 17%;
+}
+
+#drop2 {
+    top: 38%;
+}
+
+#drop3 {
+    top: 60%;
+}
+
+/* Herb bottle images */
+img {
+    width: 95px;
+    height: 125px;
+    object-fit: contain;
+    cursor: grab;
+}
+
+/* Bottle bank  */
+#bottle-bank {
+    background-color: #3A2022;
+    padding: 20px;
+    min-height: 170px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+#bottle-bank img {
+    width: 90px;
+    height: 120px;
+}
+
+h2 {
+    color: #D6B78A;
+    text-align: center;
+    background-color: #3A2022;
+    margin: 0;
+    padding: 15px;
+}
+
+footer {
+    color: rgba(244,202,159,1.00);
+    text-align: center;
+    padding-top: 18px;
+    margin-top: 16px;
+    margin-bottom: 21px;
+    padding-bottom: 19px;
+}
+</style>
+</head>
+
+<body>
+
+<wrapper>
+
+<h1>Stock Your Apothecary</h1>
+
+
+<div id="shelf-area">
+
+    <div class="shelf-row" id="drop1"
+    ondrop="drop(event)" ondragover="allowDrop(event)">
+    </div>
+
+    <div class="shelf-row" id="drop2"
+    ondrop="drop(event)" ondragover="allowDrop(event)">
+    </div>
+
+    <div class="shelf-row" id="drop3"
+    ondrop="drop(event)" ondragover="allowDrop(event)">
+    </div>
+
+</div>
+
+<h2>Choose Your Herbs</h2>
+
+<div id="bottle-bank"
+     ondrop="drop(event)"
+     ondragover="allowDrop(event)">
+
+    <img id="herb1" src="herb1.png"
+    draggable="true" ondragstart="drag(event)">
+
+    <img id="herb2" src="herb2.png"
+    draggable="true" ondragstart="drag(event)">
+
+    <img id="herb3" src="herb3.png"
+    draggable="true" ondragstart="drag(event)">
+
+    <img id="herb4" src="herb4.png"
+    draggable="true" ondragstart="drag(event)">
+
+    <img id="herb5" src="herb5.png"
+    draggable="true" ondragstart="drag(event)">
+
+    <img id="herb6" src="herb6.png"
+    draggable="true" ondragstart="drag(event)">
+
+</div>
+	 <footer><div> &copy; 2026, Daniela Andrade.
+<p>This is a fictitious web page created solely for the purpose of education and training. All products and people associated with this web page are also fictitious. Any resemblance to real brands, products, or people is purely coincidental. Information provided about the product is also fictitious and should not be construed to be representative of actual products on the market in a similar product category.</p>
+			</div> 
+  </footer>
+
+</wrapper>
+
+</body>
+</html>
